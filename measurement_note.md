@@ -1,9 +1,9 @@
-# AXCOB H100 Measurement Note #1
+# H100 Production LLM Boundary Note #1
 
 **Production LLM Operating Boundaries on 1× H100 SXM5**
 _Qwen 2.5 32B BF16 and Llama 3.1 70B FP8 — measured 2026-05-12 / Spheron Dedicated_
 
-> _AXCOB BoundaryOS measures where production LLM serving stops scaling, validates whether the boundary is stable, classifies whether it is config-fixable, and generates executable operator policies for routing and admission control._
+> _BoundaryOS measures where production LLM serving stops scaling, validates whether the boundary is stable, classifies whether it is config-fixable, and generates executable operator policies for routing and admission control._
 
 ---
 
@@ -15,9 +15,9 @@ _Qwen 2.5 32B BF16 and Llama 3.1 70B FP8 — measured 2026-05-12 / Spheron Dedic
 
 ---
 
-## 2. What AXCOB Measures (BoundaryOS scope)
+## 2. What BoundaryOS Measures
 
-AXCOB BoundaryOS, applied to 1× H100 SXM5, produced:
+BoundaryOS, applied to 1× H100 SXM5, produced:
 
 - **Boundary Map** — model × context × concurrency → recommended / degraded / unfit / infeasible verdict
 - **Cost Model** — cost per 1M output tokens by config, identifying "wasted concurrency" zones

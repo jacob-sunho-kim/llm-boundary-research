@@ -1,8 +1,8 @@
-# AXCOB Workload Mix Fairness Report -- Round 3.2
+# Workload Mix Fairness Report -- Round 3.2
 
 > _Real production traffic is mixed: short and long requests share the same vLLM pool. Does a small fraction of long requests degrade the majority short-request user experience?_
 
-Corpus: `h100_round3_2_mix_20260512`
+Corpus: `round3_2_workload_mix`
 Hardware: 1× H100 SXM5 (Llama 3.1 70B FP8, vLLM 0.19.1)
 
 ## Per-scenario measurement (short vs long split)

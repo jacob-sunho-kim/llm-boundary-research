@@ -1,6 +1,6 @@
 {
-  "tagline": "AXCOB measures where production LLM serving stops being safe, and tells operators what to do next.",
-  "corpus": "h100_round2_llama70b_20260512",
+  "tagline": "This framework measures where production LLM serving stops being safe and recommends what to do next.",
+  "corpus": "round2_llama70b_fp8",
   "policies_per_workload": [
     {
       "workload": "input=1023 output=256",

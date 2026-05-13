@@ -1,4 +1,4 @@
-# AXCOB Cost Model -- h100_round2_llama70b_20260512
+# Cost Model -- round2_llama70b_fp8
 
 > _Cost per token is the same at the throughput ceiling, but UX collapses. Adding concurrency past the boundary wastes money on bad UX without economic gain._
 

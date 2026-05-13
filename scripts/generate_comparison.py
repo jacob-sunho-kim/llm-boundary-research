@@ -25,8 +25,8 @@ VERDICT_ICONS = {"recommended": "🟢", "degraded": "🟡", "unfit": "🔴", "in
 # Comparison map
 comp_path = OUT_DIR / "qwen_vs_llama_comparison.md"
 with open(comp_path, "w") as fp:
-    fp.write("# AXCOB Model Comparison: Qwen 2.5 32B BF16 vs Llama 3.1 70B FP8 on 1× H100 SXM5\n\n")
-    fp.write("> _Single-stream tests are not production tests. AXCOB measures the boundary where LLM serving "
+    fp.write("# Model Comparison: Qwen 2.5 32B BF16 vs Llama 3.1 70B FP8 on 1× H100 SXM5\n\n")
+    fp.write("> _Single-stream tests are not production tests. This measurement framework finds the boundary where LLM serving "
              "becomes slow, unstable, or economically inefficient under real concurrency._\n\n")
     fp.write("## Methodology\n\n")
     fp.write("- Hardware: 1× NVIDIA H100 SXM5 80GB HBM3 (Spheron Dedicated)\n")

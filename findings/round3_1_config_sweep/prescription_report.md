@@ -1,8 +1,8 @@
-# AXCOB Prescription Map -- Round 3.1 Config Sweep
+# Prescription Map -- Round 3.1 Config Sweep
 
-> _AXCOB measures where production LLM serving stops being safe, and tells operators what to do next._
+> _This framework measures where production LLM serving stops being safe and recommends what to do next._
 
-Corpus: `h100_round3_configsweep_20260512`
+Corpus: `round3_1_config_sweep`
 Baseline config: `baseline`
 Workload: input 8192 + output 256 (ctx8k) on 1×H100 SXM5, Llama 3.1 70B FP8
 

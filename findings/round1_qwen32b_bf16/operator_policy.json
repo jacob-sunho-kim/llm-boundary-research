@@ -1,12 +1,12 @@
 {
-  "policy_id": "axcob_qwen_qwen2.5-32b-instruct_h100_sxm5_20260512_v2",
-  "policy_name": "AXCOB Boundary Policy v2 -- Qwen/Qwen2.5-32B-Instruct on 1x H100 SXM5",
+  "policy_id": "axcob_qwen2.5-32b-instruct_h100_sxm5_20260512_v2",
+  "policy_name": "Boundary Policy v2 -- Qwen2.5-32B-Instruct on 1x H100 SXM5",
   "policy_version": "v2_with_safety_margin_and_confidence",
-  "generated_at": "2026-05-12T14:01:05.842022Z",
-  "source_corpus": "measured_runs/h100_round1_qwen32b_20260512",
+  "generated_at": "2026-05-13T04:32:43.220126Z",
+  "source_corpus": "findings/round1_qwen32b_bf16",
   "source_label": "measured_by_axcob",
-  "tagline": "AXCOB measures where production LLM serving stops being safe, and tells operators what to do next.",
-  "model": "Qwen/Qwen2.5-32B-Instruct",
+  "tagline": "This framework measures where production LLM serving stops being safe and recommends what to do next.",
+  "model": "Qwen2.5-32B-Instruct",
   "engine": "vllm",
   "engine_version": "0.19.1",
   "hardware": "1x_h100_sxm5_80gb",
@@ -35,7 +35,7 @@
   "rules": [
     {
       "if": {
-        "model": "Qwen/Qwen2.5-32B-Instruct",
+        "model": "Qwen2.5-32B-Instruct",
         "input_tokens_lte": 108
       },
       "then": {
@@ -51,12 +51,14 @@
     },
     {
       "if": {
-        "model": "Qwen/Qwen2.5-32B-Instruct",
+        "model": "Qwen2.5-32B-Instruct",
         "input_tokens_lte": 1740
       },
       "then": {
         "max_concurrency_interactive": 4,
-        "route": "interactive"
+        "route": "interactive",
+        "max_concurrency_async": 16,
+        "async_fallback": true
       },
       "evidence": {
         "measured_input_len": 2048,

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AXCOB Policy Generator v2: emits operator-applicable routing rules as JSON.
+"""Policy Generator v2: emits operator-applicable routing rules as JSON.
 Reviewer-locked structure: safety_margin, confidence per rule, default route,
 full provenance metadata."""
 import sys, json, glob, datetime
@@ -73,12 +73,12 @@ def main():
 
     policy = {
         "policy_id": f"axcob_{model_id.replace('/', '_').lower()}_h100_sxm5_20260512_v2",
-        "policy_name": f"AXCOB Boundary Policy v2 -- {model_id} on 1x H100 SXM5",
+        "policy_name": f"Boundary Policy v2 -- {model_id} on 1x H100 SXM5",
         "policy_version": "v2_with_safety_margin_and_confidence",
         "generated_at": datetime.datetime.utcnow().isoformat() + "Z",
         "source_corpus": str(root),
         "source_label": "measured_by_axcob",
-        "tagline": "AXCOB measures where production LLM serving stops being safe, and tells operators what to do next.",
+        "tagline": "This framework measures where production LLM serving stops being safe and recommends what to do next.",
         "model": model_id,
         "engine": "vllm",
         "engine_version": "0.19.1",

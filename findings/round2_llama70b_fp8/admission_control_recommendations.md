@@ -1,8 +1,8 @@
-# AXCOB Admission Control Recommendations
+# Admission Control Recommendations
 
 > _Concrete cap/route rules an operator can apply to vLLM/SGLang based on the measured boundary map._
 
-Corpus: `h100_round2_llama70b_20260512`
+Corpus: `round2_llama70b_fp8`
 
 ## Per-workload admission policy
 

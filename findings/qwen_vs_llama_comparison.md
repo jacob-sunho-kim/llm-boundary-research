@@ -1,6 +1,6 @@
-# AXCOB Model Comparison: Qwen 2.5 32B BF16 vs Llama 3.1 70B FP8 on 1× H100 SXM5
+# Model Comparison: Qwen 2.5 32B BF16 vs Llama 3.1 70B FP8 on 1× H100 SXM5
 
-> _Single-stream tests are not production tests. AXCOB measures the boundary where LLM serving becomes slow, unstable, or economically inefficient under real concurrency._
+> _Single-stream tests are not production tests. This measurement framework finds the boundary where LLM serving becomes slow, unstable, or economically inefficient under real concurrency._
 
 ## Methodology
 

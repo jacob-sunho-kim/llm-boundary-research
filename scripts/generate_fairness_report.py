@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AXCOB Fairness Report: analyze Round 3.2 corpus by splitting short and long
+"""Fairness Report: analyze Round 3.2 corpus by splitting short and long
 metrics. Reviewer-locked structure: per-scenario short P99 vs long P99 + 
 degradation factor vs baseline."""
 import sys, json, glob
@@ -34,7 +34,7 @@ def main():
     # Build table
     out = root / "fairness_report.md"
     with open(out, "w") as fp:
-        fp.write("# AXCOB Workload Mix Fairness Report -- Round 3.2\n\n")
+        fp.write("# Workload Mix Fairness Report -- Round 3.2\n\n")
         fp.write("> _Real production traffic is mixed: short and long requests share the same vLLM pool. "
                  "Does a small fraction of long requests degrade the majority short-request user experience?_\n\n")
         fp.write(f"Corpus: `{root.name}`\n")

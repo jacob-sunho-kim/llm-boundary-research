@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AXCOB Prescription Map generator: reads Round 3.1 config-sweep corpus,
+"""Prescription Map generator: reads Round 3.1 config-sweep corpus,
 computes baseline-vs-config deltas, assigns prescription verdicts.
 
 Prescription verdicts:
@@ -119,7 +119,7 @@ def main():
     out_json = root / "prescription_map.json"
     with open(out_json, "w") as fp:
         json.dump({
-            "tagline": "AXCOB measures where production LLM serving stops being safe, and tells operators what to do next.",
+            "tagline": "This framework measures where production LLM serving stops being safe and recommends what to do next.",
             "corpus_name": root.name,
             "source_label": "measured_by_axcob",
             "baseline_config": BASELINE_LABEL,
@@ -139,8 +139,8 @@ def main():
         "baseline": "📊",
     }
     with open(out_md, "w") as fp:
-        fp.write("# AXCOB Prescription Map -- Round 3.1 Config Sweep\n\n")
-        fp.write("> _AXCOB measures where production LLM serving stops being safe, and tells operators what to do next._\n\n")
+        fp.write("# Prescription Map -- Round 3.1 Config Sweep\n\n")
+        fp.write("> _This framework measures where production LLM serving stops being safe and recommends what to do next._\n\n")
         fp.write(f"Corpus: `{root.name}`\n")
         fp.write(f"Baseline config: `{BASELINE_LABEL}`\n")
         fp.write(f"Workload: input 8192 + output 256 (ctx8k) on 1×H100 SXM5, Llama 3.1 70B FP8\n\n")

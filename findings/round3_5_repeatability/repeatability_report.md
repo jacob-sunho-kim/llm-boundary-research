@@ -1,4 +1,4 @@
-# AXCOB Repeatability Report -- Round 3.5
+# Repeatability Report -- Round 3.5
 
 > _Defending boundary findings against "is it noise?" critique by re-measuring critical configs n=3._
 
@@ -34,7 +34,7 @@ The exact P99 values are essentially identical across trials. **The boundary ver
 
 > _Across 3 trials per critical config, ctx8K c16 remained unfit while ctx8K c4 remained degraded._
 > _The exact P99 values varied by less than 5% — well below typical noise thresholds._
-> _The boundary is reproducible; the AXCOB verdict is stable._
+> _The boundary is reproducible; the verdict is stable._
 
 ## Caveats
 

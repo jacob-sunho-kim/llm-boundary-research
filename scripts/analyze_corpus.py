@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AXCOB corpus analyzer: produces production boundary verdict per measured config.
+"""Corpus analyzer: produces production boundary verdict per measured config.
 
 Verdict rules:
 - recommended : baseline meets all SLA (P99 TTFT <= 3000ms, P99 TPOT <= 50ms, no OOM)
@@ -12,7 +12,7 @@ Usage: python analyze_corpus.py <round_dir>
 import sys, json, glob, csv
 from pathlib import Path
 
-# SLA thresholds -- 4-tier AXCOB Boundary Map framework
+# SLA thresholds -- 4-tier Boundary Map framework
 # (reviewer-locked 2026-05-12 final after Round 2 ctx28k_oom analysis)
 # - recommended : interactive production OK
 # - degraded    : limited use, async/low-SLA OK
@@ -29,7 +29,7 @@ TPOT_P99_BROKEN = 500.0     # ms per token P99 -- severe stalls
 THROUGHPUT_CEILING_DELTA = 0.05  # < 5% throughput gain
 TTFT_EXPLOSION_RATIO = 2.0       # > 2x P99 TTFT increase
 
-# Reason code lookup -- machine-readable AXCOB Boundary Map metadata
+# Reason code lookup -- machine-readable Boundary Map metadata
 REASON_CODES = {
     "p99_ttft_lt_2000ms": "🟢 P99 TTFT < 2s (interactive UX safe)",
     "p99_ttft_2000_8000ms": "🟡 P99 TTFT 2-8s (interactive UX degraded, async OK)",
@@ -71,7 +71,7 @@ RECOMMENDED_ACTIONS = {
 }
 
 def assign_verdict(d):
-    """4-tier verdict + reason codes per reviewer-locked AXCOB Boundary Map rules.
+    """4-tier verdict + reason codes per reviewer-locked Boundary Map rules.
     Hierarchy: infeasible > unfit > degraded > recommended."""
     reason_codes = []
     # Hard failure takes priority -- infeasible
@@ -210,7 +210,7 @@ def main():
     json_path = root / "boundary_map.json"
     with open(json_path, "w") as fp:
         json.dump({
-            "tagline": "Single-stream tests are not production tests. AXCOB measures the boundary where LLM serving becomes slow, unstable, or economically inefficient under real concurrency.",
+            "tagline": "Single-stream tests are not production tests. This measurement framework finds the boundary where LLM serving becomes slow, unstable, or economically inefficient under real concurrency.",
             "corpus_name": root.name,
             "source_label": "measured_by_axcob",
             "tool": "vllm bench serve",
@@ -231,9 +231,9 @@ def main():
     # Markdown table
     md_path = root / "summary.md"
     with open(md_path, "w") as fp:
-        fp.write(f"# AXCOB Boundary Map -- {root.name}\n\n")
+        fp.write(f"# Boundary Map -- {root.name}\n\n")
         fp.write("> _Single-stream tests are not production tests. "
-                 "AXCOB measures the boundary where LLM serving becomes slow, unstable, "
+                 "This measurement framework finds the boundary where LLM serving becomes slow, unstable, "
                  "or economically inefficient under real concurrency._\n\n")
         fp.write(f"Configs analyzed: {len(rows)}\n\n")
         fp.write("## Production boundary verdict per config\n\n")
@@ -245,7 +245,7 @@ def main():
                      f"{r['req_per_s']} | {r['out_tok_per_s']} | {r['ttft_p99_ms']:.0f} | {r['tpot_mean_ms']:.1f} | "
                      f"{verdict_emoji} {r['verdict']} | {r['verdict_reason']} |\n")
 
-        fp.write("\n## Verdict legend (AXCOB 4-tier Boundary Map, reviewer-locked)\n\n")
+        fp.write("\n## Verdict legend (4-tier Boundary Map, reviewer-locked)\n\n")
         fp.write(f"- 🟢 **recommended** — P99 TTFT < {TTFT_OK:.0f}ms AND TPOT mean ≤ {TPOT_MEAN_OK:.0f}ms (interactive production OK)\n")
         fp.write(f"- 🟡 **degraded** — P99 TTFT in ({TTFT_OK:.0f}, {TTFT_UNFIT:.0f}]ms or TPOT mean in ({TPOT_MEAN_OK:.0f}, {TPOT_MEAN_DEGRADED:.0f}]ms (limited use, async/low-SLA OK)\n")
         fp.write(f"- 🔴 **unfit** — P99 TTFT in ({TTFT_UNFIT:.0f}, {TTFT_INFEASIBLE:.0f}]ms (interactive production unsupported, offline batch only)\n")
@@ -262,12 +262,12 @@ def main():
                  "may show different TTFT than reported here.\n")
         fp.write("- P99 percentiles are computed on the request count shown per config; small sample sizes "
                  "(n<50) can amplify outlier impact.\n")
-        fp.write("- AXCOB source label: `measured_by_axcob` (raw vLLM bench JSON + GPU telemetry CSV + run.log retained).\n")
+        fp.write("- Source label: `measured_by_axcob` (raw vLLM bench JSON + GPU telemetry CSV + run.log retained).\n")
 
         # Boundary transitions section
         if boundaries:
             fp.write("\n## Detected production boundaries (cross-config)\n\n")
-            fp.write("AXCOB flagged the following throughput-ceiling boundaries — adding concurrency past these points "
+            fp.write("The analysis flagged the following throughput-ceiling boundaries — adding concurrency past these points "
                      "increases user latency without raising server throughput. **Cap concurrency at the lower side**:\n\n")
             for b in boundaries:
                 fp.write(f"### Boundary: {b['workload']} concurrency {b['from_conc']} → {b['to_conc']}\n\n")
@@ -279,7 +279,7 @@ def main():
             fp.write("(no throughput-ceiling boundaries detected in this corpus)\n\n")
     
     # Console summary
-    print(f"\n=== AXCOB Boundary Map: {root.name} ===")
+    print(f"\n=== Boundary Map: {root.name} ===")
     print(f"Total configs: {len(rows)}")
     verdicts = {}
     for r in rows:
@@ -297,11 +297,11 @@ def main():
             print(f"  {b['workload']} c{b['from_conc']}->c{b['to_conc']}: throughput {b['throughput_delta_pct']:+.1f}%, TTFT P99 x{b['ttft_p99_ratio']:.1f}")
             print(f"    -> {b['verdict_sentence']}")
 
-    # Generate boundary_insights.md: curated AXCOB pitch sentences
+    # Generate boundary_insights.md: curated key insight sentences
     insights_path = root / "boundary_insights.md"
     with open(insights_path, "w") as fp:
-        fp.write("# AXCOB Boundary Insights\n\n")
-        fp.write("> _Single-stream tests are not production tests. AXCOB measures the boundary where LLM serving "
+        fp.write("# Boundary Insights\n\n")
+        fp.write("> _Single-stream tests are not production tests. This measurement framework finds the boundary where LLM serving "
                  "becomes slow, unstable, or economically inefficient under real concurrency._\n\n")
         fp.write(f"Corpus: `{root.name}`\n\n")
 

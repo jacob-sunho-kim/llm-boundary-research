@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AXCOB Cost Model v0: compute cost per 1M output tokens for each config.
+"""Cost Model v0: compute cost per 1M output tokens for each config.
 
 Maps boundary maps + GPU hourly price -> economic verdict per config.
 Key insight: throughput-ceiling boundaries have same cost/token but worse UX.
@@ -7,7 +7,7 @@ Key insight: throughput-ceiling boundaries have same cost/token but worse UX.
 import sys, json, glob, csv
 from pathlib import Path
 
-# Hardware cost defaults (configurable per AXCOB no-hardcoded-prices rule)
+# Hardware cost defaults (configurable per no-hardcoded-prices rule)
 DEFAULT_HARDWARE_PRICES = {
     "spheron_h100_sxm5_dedicated": 3.70,  # USD/hr - 2026-05-12 quoted
     "spheron_h100_sxm5_spot": 1.66,       # USD/hr - same source
@@ -73,7 +73,7 @@ def main():
     # Markdown
     md_path = root / "cost_model.md"
     with open(md_path, "w") as fp:
-        fp.write(f"# AXCOB Cost Model -- {root.name}\n\n")
+        fp.write(f"# Cost Model -- {root.name}\n\n")
         fp.write("> _Cost per token is the same at the throughput ceiling, but UX collapses. "
                  "Adding concurrency past the boundary wastes money on bad UX without economic gain._\n\n")
         fp.write(f"Hardware: `{hw_key}` @ **${hourly:.2f}/hour**\n\n")

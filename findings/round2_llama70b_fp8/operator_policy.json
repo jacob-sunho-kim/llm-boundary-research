@@ -1,12 +1,12 @@
 {
-  "policy_id": "axcob_redhatai_meta-llama-3.1-70b-instruct-fp8_h100_sxm5_20260512_v2",
-  "policy_name": "AXCOB Boundary Policy v2 -- RedHatAI/Meta-Llama-3.1-70B-Instruct-FP8 on 1x H100 SXM5",
+  "policy_id": "axcob_meta-llama-3.1-70b-instruct-fp8_h100_sxm5_20260512_v2",
+  "policy_name": "Boundary Policy v2 -- Meta-Llama-3.1-70B-Instruct-FP8 on 1x H100 SXM5",
   "policy_version": "v2_with_safety_margin_and_confidence",
-  "generated_at": "2026-05-12T14:01:05.818635Z",
-  "source_corpus": "measured_runs/h100_round2_llama70b_20260512",
+  "generated_at": "2026-05-13T04:32:43.240628Z",
+  "source_corpus": "findings/round2_llama70b_fp8",
   "source_label": "measured_by_axcob",
-  "tagline": "AXCOB measures where production LLM serving stops being safe, and tells operators what to do next.",
-  "model": "RedHatAI/Meta-Llama-3.1-70B-Instruct-FP8",
+  "tagline": "This framework measures where production LLM serving stops being safe and recommends what to do next.",
+  "model": "Meta-Llama-3.1-70B-Instruct-FP8",
   "engine": "vllm",
   "engine_version": "0.19.1",
   "hardware": "1x_h100_sxm5_80gb",
@@ -35,7 +35,7 @@
   "rules": [
     {
       "if": {
-        "model": "RedHatAI/Meta-Llama-3.1-70B-Instruct-FP8",
+        "model": "Meta-Llama-3.1-70B-Instruct-FP8",
         "input_tokens_lte": 869
       },
       "then": {
@@ -53,7 +53,7 @@
     },
     {
       "if": {
-        "model": "RedHatAI/Meta-Llama-3.1-70B-Instruct-FP8",
+        "model": "Meta-Llama-3.1-70B-Instruct-FP8",
         "input_tokens_lte": 6962
       },
       "then": {
@@ -71,7 +71,7 @@
     },
     {
       "if": {
-        "model": "RedHatAI/Meta-Llama-3.1-70B-Instruct-FP8",
+        "model": "Meta-Llama-3.1-70B-Instruct-FP8",
         "input_tokens_lte": 24370
       },
       "then": {

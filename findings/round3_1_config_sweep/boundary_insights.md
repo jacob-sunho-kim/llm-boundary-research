@@ -1,8 +1,8 @@
-# AXCOB Boundary Insights
+# Boundary Insights
 
-> _Single-stream tests are not production tests. AXCOB measures the boundary where LLM serving becomes slow, unstable, or economically inefficient under real concurrency._
+> _Single-stream tests are not production tests. This measurement framework finds the boundary where LLM serving becomes slow, unstable, or economically inefficient under real concurrency._
 
-Corpus: `h100_round3_configsweep_20260512`
+Corpus: `round3_1_config_sweep`
 
 ## Verdict tally (12 configs)
 

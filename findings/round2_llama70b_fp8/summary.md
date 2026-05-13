@@ -1,6 +1,6 @@
-# AXCOB Boundary Map -- h100_round2_llama70b_20260512
+# Boundary Map -- round2_llama70b_fp8
 
-> _Single-stream tests are not production tests. AXCOB measures the boundary where LLM serving becomes slow, unstable, or economically inefficient under real concurrency._
+> _Single-stream tests are not production tests. This measurement framework finds the boundary where LLM serving becomes slow, unstable, or economically inefficient under real concurrency._
 
 Configs analyzed: 11
 
@@ -20,7 +20,7 @@ Configs analyzed: 11
 | ctx28k_oom_c16 | 28671 | 256 | 16 | 10 | 0.08 | 20.5 | 116573 | 28.3 | ⚫ infeasible | P99_TTFT=116573ms, TPOT_mean=28.3ms |
 | ctx28k_oom_c32 | 28671 | 256 | 32 | 10 | 0.08 | 20.5 | 116485 | 28.3 | ⚫ infeasible | P99_TTFT=116485ms, TPOT_mean=28.3ms |
 
-## Verdict legend (AXCOB 4-tier Boundary Map, reviewer-locked)
+## Verdict legend (4-tier Boundary Map, reviewer-locked)
 
 - 🟢 **recommended** — P99 TTFT < 2000ms AND TPOT mean ≤ 50ms (interactive production OK)
 - 🟡 **degraded** — P99 TTFT in (2000, 8000]ms or TPOT mean in (50, 100]ms (limited use, async/low-SLA OK)
@@ -33,11 +33,11 @@ Configs analyzed: 11
 - Results apply to **1× H100 SXM5 under this specific vLLM configuration only**. Different provider, vLLM version, CUDA driver, quantization, or engine args may produce different results.
 - vLLM's **prefix caching is enabled by default** in this run. Workloads with low prefix reuse may show different TTFT than reported here.
 - P99 percentiles are computed on the request count shown per config; small sample sizes (n<50) can amplify outlier impact.
-- AXCOB source label: `measured_by_axcob` (raw vLLM bench JSON + GPU telemetry CSV + run.log retained).
+- Source label: `measured_by_axcob` (raw vLLM bench JSON + GPU telemetry CSV + run.log retained).
 
 ## Detected production boundaries (cross-config)
 
-AXCOB flagged the following throughput-ceiling boundaries — adding concurrency past these points increases user latency without raising server throughput. **Cap concurrency at the lower side**:
+The analysis flagged the following throughput-ceiling boundaries — adding concurrency past these points increases user latency without raising server throughput. **Cap concurrency at the lower side**:
 
 ### Boundary: input=8191 output=256 concurrency 4 → 16
 

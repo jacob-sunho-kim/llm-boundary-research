@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AXCOB Admission Control v0: derive operator policy from boundary_map + cost_model.
+"""Admission Control v0: derive operator policy from boundary_map + cost_model.
 Output: concrete cap/route rules an operator can apply to vLLM/SGLang."""
 import sys, json, glob
 from pathlib import Path
@@ -77,14 +77,14 @@ def main():
     out_json = root / "admission_control.json"
     with open(out_json, "w") as fp:
         json.dump({
-            "tagline": "AXCOB measures where production LLM serving stops being safe, and tells operators what to do next.",
+            "tagline": "This framework measures where production LLM serving stops being safe and recommends what to do next.",
             "corpus": root.name,
             "policies_per_workload": policies,
             "boundary_prescriptions": boundary_prescriptions,
         }, fp, indent=2)
     
     with open(out_md, "w") as fp:
-        fp.write("# AXCOB Admission Control Recommendations\n\n")
+        fp.write("# Admission Control Recommendations\n\n")
         fp.write("> _Concrete cap/route rules an operator can apply to vLLM/SGLang based on the measured boundary map._\n\n")
         fp.write(f"Corpus: `{root.name}`\n\n")
         fp.write("## Per-workload admission policy\n\n")

@@ -1,6 +1,6 @@
 {
-  "tagline": "AXCOB measures where production LLM serving stops being safe, and tells operators what to do next.",
-  "corpus_name": "h100_round3_configsweep_20260512",
+  "tagline": "This framework measures where production LLM serving stops being safe and recommends what to do next.",
+  "corpus_name": "round3_1_config_sweep",
   "source_label": "measured_by_axcob",
   "baseline_config": "baseline",
   "prescription_categories": [
