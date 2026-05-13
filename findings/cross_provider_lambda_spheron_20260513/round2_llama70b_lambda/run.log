@@ -1,0 +1,407 @@
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x7cf06ead5da0>, trust_remote_code=False, seed=0, num_prompts=50, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=1024, random_output_len=256, random_range_ratio=0.0, random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, label=None, backend='openai', base_url='http://localhost:8000', host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=1, model='RedHatAI/Meta-Llama-3.1-70B-Instruct-FP8', input_len=None, output_len=None, tokenizer=None, tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=inf, burstiness=1.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/home/ubuntu/axcob_telemetry/round2_llama70b_20260513T061806Z', result_filename='axcob_ctx1k_c1.json', ignore_eos=False, percentile_metrics=None, metric_percentiles='99', goodput=None, request_id_prefix='bench-115550d1-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, extra_body=None, skip_tokenizer_init=False, insecure=False, plot_timeline=False, timeline_itl_thresholds=[25.0, 50.0], plot_dataset_stats=False)
+INFO 05-13 06:18:12 [datasets.py:700] Sampling input_len from [1023, 1023] and output_len from [256, 256]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer CachedTokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: inf
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 1
+  0%|          | 0/50 [00:00<?, ?it/s]  2%|▏         | 1/50 [00:07<06:06,  7.48s/it]  4%|▍         | 2/50 [00:14<05:46,  7.21s/it]  6%|▌         | 3/50 [00:21<05:34,  7.12s/it]  8%|▊         | 4/50 [00:28<05:25,  7.08s/it] 10%|█         | 5/50 [00:35<05:17,  7.06s/it] 12%|█▏        | 6/50 [00:42<05:09,  7.04s/it] 14%|█▍        | 7/50 [00:49<05:02,  7.04s/it] 16%|█▌        | 8/50 [00:56<04:55,  7.03s/it] 18%|█▊        | 9/50 [01:03<04:48,  7.03s/it] 20%|██        | 10/50 [01:10<04:40,  7.02s/it] 22%|██▏       | 11/50 [01:17<04:33,  7.02s/it] 24%|██▍       | 12/50 [01:24<04:26,  7.02s/it] 26%|██▌       | 13/50 [01:31<04:19,  7.02s/it] 28%|██▊       | 14/50 [01:38<04:12,  7.02s/it] 30%|███       | 15/50 [01:45<04:05,  7.02s/it] 32%|███▏      | 16/50 [01:52<03:58,  7.02s/it] 34%|███▍      | 17/50 [01:59<03:51,  7.02s/it] 36%|███▌      | 18/50 [02:06<03:44,  7.02s/it] 38%|███▊      | 19/50 [02:13<03:37,  7.02s/it] 40%|████      | 20/50 [02:20<03:30,  7.02s/it] 42%|████▏     | 21/50 [02:27<03:23,  7.02s/it] 44%|████▍     | 22/50 [02:34<03:16,  7.02s/it] 46%|████▌     | 23/50 [02:41<03:09,  7.02s/it] 48%|████▊     | 24/50 [02:48<03:02,  7.02s/it] 50%|█████     | 25/50 [02:55<02:55,  7.02s/it] 52%|█████▏    | 26/50 [03:02<02:48,  7.02s/it] 54%|█████▍    | 27/50 [03:09<02:41,  7.02s/it] 56%|█████▌    | 28/50 [03:17<02:34,  7.02s/it] 58%|█████▊    | 29/50 [03:24<02:27,  7.02s/it] 60%|██████    | 30/50 [03:31<02:20,  7.02s/it] 62%|██████▏   | 31/50 [03:38<02:13,  7.02s/it] 64%|██████▍   | 32/50 [03:45<02:06,  7.02s/it] 66%|██████▌   | 33/50 [03:52<01:59,  7.02s/it] 68%|██████▊   | 34/50 [03:59<01:52,  7.02s/it] 70%|███████   | 35/50 [04:06<01:45,  7.02s/it] 72%|███████▏  | 36/50 [04:13<01:38,  7.02s/it] 74%|███████▍  | 37/50 [04:20<01:31,  7.02s/it] 76%|███████▌  | 38/50 [04:27<01:24,  7.02s/it] 78%|███████▊  | 39/50 [04:34<01:17,  7.02s/it] 80%|████████  | 40/50 [04:41<01:10,  7.02s/it] 82%|████████▏ | 41/50 [04:48<01:03,  7.02s/it] 84%|████████▍ | 42/50 [04:55<00:56,  7.02s/it] 86%|████████▌ | 43/50 [05:02<00:49,  7.02s/it] 88%|████████▊ | 44/50 [05:09<00:42,  7.02s/it] 90%|█████████ | 45/50 [05:16<00:35,  7.02s/it] 92%|█████████▏| 46/50 [05:23<00:28,  7.02s/it] 94%|█████████▍| 47/50 [05:30<00:21,  7.02s/it] 96%|█████████▌| 48/50 [05:37<00:14,  7.02s/it] 98%|█████████▊| 49/50 [05:44<00:07,  7.02s/it]100%|██████████| 50/50 [05:51<00:00,  7.02s/it]100%|██████████| 50/50 [05:51<00:00,  7.03s/it]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     50        
+Failed requests:                         0         
+Maximum request concurrency:             1         
+Benchmark duration (s):                  351.45    
+Total input tokens:                      51150     
+Total generated tokens:                  12800     
+Request throughput (req/s):              0.14      
+Output token throughput (tok/s):         36.42     
+Peak output token throughput (tok/s):    38.00     
+Peak concurrent requests:                2.00      
+Total token throughput (tok/s):          181.96    
+---------------Time to First Token----------------
+Mean TTFT (ms):                          147.17    
+Median TTFT (ms):                        137.92    
+P99 TTFT (ms):                           375.46    
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          26.99     
+Median TPOT (ms):                        26.99     
+P99 TPOT (ms):                           26.99     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           26.99     
+Median ITL (ms):                         26.98     
+P99 ITL (ms):                            27.47     
+==================================================
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x7540994c9da0>, trust_remote_code=False, seed=0, num_prompts=50, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=1024, random_output_len=256, random_range_ratio=0.0, random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, label=None, backend='openai', base_url='http://localhost:8000', host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=4, model='RedHatAI/Meta-Llama-3.1-70B-Instruct-FP8', input_len=None, output_len=None, tokenizer=None, tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=inf, burstiness=1.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/home/ubuntu/axcob_telemetry/round2_llama70b_20260513T061806Z', result_filename='axcob_ctx1k_c4.json', ignore_eos=False, percentile_metrics=None, metric_percentiles='99', goodput=None, request_id_prefix='bench-b6efa545-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, extra_body=None, skip_tokenizer_init=False, insecure=False, plot_timeline=False, timeline_itl_thresholds=[25.0, 50.0], plot_dataset_stats=False)
+INFO 05-13 06:24:10 [datasets.py:700] Sampling input_len from [1023, 1023] and output_len from [256, 256]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer CachedTokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: inf
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 4
+  0%|          | 0/50 [00:00<?, ?it/s]  2%|▏         | 1/50 [00:07<06:13,  7.61s/it] 10%|█         | 5/50 [00:15<02:04,  2.76s/it] 18%|█▊        | 9/50 [00:22<01:33,  2.29s/it] 26%|██▌       | 13/50 [00:30<01:18,  2.12s/it] 34%|███▍      | 17/50 [00:38<01:07,  2.04s/it] 42%|████▏     | 21/50 [00:45<00:57,  1.99s/it] 50%|█████     | 25/50 [00:53<00:49,  1.96s/it] 58%|█████▊    | 29/50 [01:01<00:40,  1.95s/it] 66%|██████▌   | 33/50 [01:08<00:32,  1.93s/it] 74%|███████▍  | 37/50 [01:16<00:25,  1.93s/it] 82%|████████▏ | 41/50 [01:23<00:17,  1.92s/it] 90%|█████████ | 45/50 [01:31<00:09,  1.92s/it] 98%|█████████▊| 49/50 [01:38<00:01,  1.89s/it]100%|██████████| 50/50 [01:38<00:00,  1.98s/it]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     50        
+Failed requests:                         0         
+Maximum request concurrency:             4         
+Benchmark duration (s):                  98.89     
+Total input tokens:                      51150     
+Total generated tokens:                  12800     
+Request throughput (req/s):              0.51      
+Output token throughput (tok/s):         129.44    
+Peak output token throughput (tok/s):    148.00    
+Peak concurrent requests:                8.00      
+Total token throughput (tok/s):          646.70    
+---------------Time to First Token----------------
+Mean TTFT (ms):                          496.20    
+Median TTFT (ms):                        600.98    
+P99 TTFT (ms):                           611.17    
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          27.93     
+Median TPOT (ms):                        27.57     
+P99 TPOT (ms):                           29.23     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           27.93     
+Median ITL (ms):                         27.57     
+P99 ITL (ms):                            28.03     
+==================================================
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x790f394c1da0>, trust_remote_code=False, seed=0, num_prompts=50, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=1024, random_output_len=256, random_range_ratio=0.0, random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, label=None, backend='openai', base_url='http://localhost:8000', host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=16, model='RedHatAI/Meta-Llama-3.1-70B-Instruct-FP8', input_len=None, output_len=None, tokenizer=None, tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=inf, burstiness=1.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/home/ubuntu/axcob_telemetry/round2_llama70b_20260513T061806Z', result_filename='axcob_ctx1k_c16.json', ignore_eos=False, percentile_metrics=None, metric_percentiles='99', goodput=None, request_id_prefix='bench-2ea569e2-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, extra_body=None, skip_tokenizer_init=False, insecure=False, plot_timeline=False, timeline_itl_thresholds=[25.0, 50.0], plot_dataset_stats=False)
+INFO 05-13 06:25:56 [datasets.py:700] Sampling input_len from [1023, 1023] and output_len from [256, 256]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer CachedTokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: inf
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 16
+  0%|          | 0/50 [00:00<?, ?it/s]  2%|▏         | 1/50 [00:12<10:01, 12.28s/it] 18%|█▊        | 9/50 [00:12<00:41,  1.02s/it] 34%|███▍      | 17/50 [00:22<00:36,  1.11s/it] 50%|█████     | 25/50 [00:22<00:15,  1.59it/s] 66%|██████▌   | 33/50 [00:32<00:14,  1.15it/s] 82%|████████▏ | 41/50 [00:32<00:05,  1.76it/s] 98%|█████████▊| 49/50 [00:39<00:00,  1.48it/s]100%|██████████| 50/50 [00:39<00:00,  1.26it/s]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     50        
+Failed requests:                         0         
+Maximum request concurrency:             16        
+Benchmark duration (s):                  39.62     
+Total input tokens:                      51150     
+Total generated tokens:                  12800     
+Request throughput (req/s):              1.26      
+Output token throughput (tok/s):         323.04    
+Peak output token throughput (tok/s):    560.00    
+Peak concurrent requests:                32.00     
+Total token throughput (tok/s):          1613.95   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          2655.28   
+Median TTFT (ms):                        2212.01   
+P99 TTFT (ms):                           4946.06   
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          31.35     
+Median TPOT (ms):                        29.69     
+P99 TPOT (ms):                           43.37     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           31.35     
+Median ITL (ms):                         28.99     
+P99 ITL (ms):                            30.15     
+==================================================
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x7fd1ee5c9da0>, trust_remote_code=False, seed=0, num_prompts=50, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=1024, random_output_len=256, random_range_ratio=0.0, random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, label=None, backend='openai', base_url='http://localhost:8000', host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=64, model='RedHatAI/Meta-Llama-3.1-70B-Instruct-FP8', input_len=None, output_len=None, tokenizer=None, tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=inf, burstiness=1.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/home/ubuntu/axcob_telemetry/round2_llama70b_20260513T061806Z', result_filename='axcob_ctx1k_c64.json', ignore_eos=False, percentile_metrics=None, metric_percentiles='99', goodput=None, request_id_prefix='bench-5c83f6a6-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, extra_body=None, skip_tokenizer_init=False, insecure=False, plot_timeline=False, timeline_itl_thresholds=[25.0, 50.0], plot_dataset_stats=False)
+INFO 05-13 06:26:42 [datasets.py:700] Sampling input_len from [1023, 1023] and output_len from [256, 256]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer CachedTokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: inf
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 64
+  0%|          | 0/50 [00:00<?, ?it/s]  2%|▏         | 1/50 [00:12<09:59, 12.23s/it]  4%|▍         | 2/50 [00:12<04:04,  5.09s/it] 34%|███▍      | 17/50 [00:13<00:14,  2.27it/s] 50%|█████     | 25/50 [00:14<00:07,  3.23it/s] 54%|█████▍    | 27/50 [00:17<00:11,  2.01it/s] 56%|█████▌    | 28/50 [00:19<00:12,  1.83it/s] 58%|█████▊    | 29/50 [00:20<00:13,  1.55it/s] 60%|██████    | 30/50 [00:21<00:13,  1.43it/s] 62%|██████▏   | 31/50 [00:22<00:14,  1.32it/s] 64%|██████▍   | 32/50 [00:23<00:14,  1.26it/s]100%|██████████| 50/50 [00:23<00:00,  2.12it/s]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     50        
+Failed requests:                         0         
+Maximum request concurrency:             64        
+Benchmark duration (s):                  23.63     
+Total input tokens:                      51150     
+Total generated tokens:                  12800     
+Request throughput (req/s):              2.12      
+Output token throughput (tok/s):         541.71    
+Peak output token throughput (tok/s):    937.00    
+Peak concurrent requests:                50.00     
+Total token throughput (tok/s):          2706.42   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          7544.81   
+Median TTFT (ms):                        4276.22   
+P99 TTFT (ms):                           15420.31  
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          39.81     
+Median TPOT (ms):                        37.83     
+P99 TPOT (ms):                           69.74     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           39.81     
+Median ITL (ms):                         31.88     
+P99 ITL (ms):                            56.10     
+==================================================
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x771a82561da0>, trust_remote_code=False, seed=0, num_prompts=30, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=8192, random_output_len=256, random_range_ratio=0.0, random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, label=None, backend='openai', base_url='http://localhost:8000', host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=1, model='RedHatAI/Meta-Llama-3.1-70B-Instruct-FP8', input_len=None, output_len=None, tokenizer=None, tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=inf, burstiness=1.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/home/ubuntu/axcob_telemetry/round2_llama70b_20260513T061806Z', result_filename='axcob_ctx8k_c1.json', ignore_eos=False, percentile_metrics=None, metric_percentiles='99', goodput=None, request_id_prefix='bench-911cc8be-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, extra_body=None, skip_tokenizer_init=False, insecure=False, plot_timeline=False, timeline_itl_thresholds=[25.0, 50.0], plot_dataset_stats=False)
+INFO 05-13 06:27:12 [datasets.py:700] Sampling input_len from [8191, 8191] and output_len from [256, 256]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer CachedTokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: inf
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 1
+  0%|          | 0/30 [00:00<?, ?it/s]  3%|▎         | 1/30 [00:08<03:56,  8.16s/it]  7%|▋         | 2/30 [00:16<03:48,  8.16s/it] 10%|█         | 3/30 [00:24<03:40,  8.16s/it] 13%|█▎        | 4/30 [00:32<03:32,  8.16s/it] 17%|█▋        | 5/30 [00:40<03:23,  8.16s/it] 20%|██        | 6/30 [00:48<03:15,  8.15s/it] 23%|██▎       | 7/30 [00:57<03:07,  8.15s/it] 27%|██▋       | 8/30 [01:05<02:59,  8.15s/it] 30%|███       | 9/30 [01:13<02:51,  8.15s/it] 33%|███▎      | 10/30 [01:21<02:43,  8.15s/it] 37%|███▋      | 11/30 [01:29<02:34,  8.15s/it] 40%|████      | 12/30 [01:37<02:26,  8.16s/it] 43%|████▎     | 13/30 [01:46<02:18,  8.16s/it] 47%|████▋     | 14/30 [01:54<02:10,  8.16s/it] 50%|█████     | 15/30 [02:02<02:02,  8.15s/it] 53%|█████▎    | 16/30 [02:10<01:54,  8.16s/it] 57%|█████▋    | 17/30 [02:18<01:46,  8.16s/it] 60%|██████    | 18/30 [02:26<01:37,  8.16s/it] 63%|██████▎   | 19/30 [02:34<01:29,  8.16s/it] 67%|██████▋   | 20/30 [02:43<01:21,  8.16s/it] 70%|███████   | 21/30 [02:51<01:13,  8.16s/it] 73%|███████▎  | 22/30 [02:59<01:05,  8.16s/it] 77%|███████▋  | 23/30 [03:07<00:57,  8.16s/it] 80%|████████  | 24/30 [03:15<00:48,  8.16s/it] 83%|████████▎ | 25/30 [03:23<00:40,  8.16s/it] 87%|████████▋ | 26/30 [03:32<00:32,  8.16s/it] 90%|█████████ | 27/30 [03:40<00:24,  8.16s/it] 93%|█████████▎| 28/30 [03:48<00:16,  8.16s/it] 97%|█████████▋| 29/30 [03:56<00:08,  8.15s/it]100%|██████████| 30/30 [04:04<00:00,  8.15s/it]100%|██████████| 30/30 [04:04<00:00,  8.16s/it]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     30        
+Failed requests:                         0         
+Maximum request concurrency:             1         
+Benchmark duration (s):                  244.68    
+Total input tokens:                      245730    
+Total generated tokens:                  7680      
+Request throughput (req/s):              0.12      
+Output token throughput (tok/s):         31.39     
+Peak output token throughput (tok/s):    37.00     
+Peak concurrent requests:                2.00      
+Total token throughput (tok/s):          1035.66   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          1149.95   
+Median TTFT (ms):                        1150.30   
+P99 TTFT (ms):                           1159.90   
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          27.47     
+Median TPOT (ms):                        27.47     
+P99 TPOT (ms):                           27.48     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           27.47     
+Median ITL (ms):                         27.49     
+P99 ITL (ms):                            27.87     
+==================================================
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x74f6d11c5da0>, trust_remote_code=False, seed=0, num_prompts=30, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=8192, random_output_len=256, random_range_ratio=0.0, random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, label=None, backend='openai', base_url='http://localhost:8000', host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=4, model='RedHatAI/Meta-Llama-3.1-70B-Instruct-FP8', input_len=None, output_len=None, tokenizer=None, tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=inf, burstiness=1.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/home/ubuntu/axcob_telemetry/round2_llama70b_20260513T061806Z', result_filename='axcob_ctx8k_c4.json', ignore_eos=False, percentile_metrics=None, metric_percentiles='99', goodput=None, request_id_prefix='bench-2b0125b7-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, extra_body=None, skip_tokenizer_init=False, insecure=False, plot_timeline=False, timeline_itl_thresholds=[25.0, 50.0], plot_dataset_stats=False)
+INFO 05-13 06:31:24 [datasets.py:700] Sampling input_len from [8191, 8191] and output_len from [256, 256]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer CachedTokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: inf
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 4
+  0%|          | 0/30 [00:00<?, ?it/s]  3%|▎         | 1/30 [00:10<05:09, 10.68s/it]  7%|▋         | 2/30 [00:11<02:21,  5.07s/it] 13%|█▎        | 4/30 [00:21<02:07,  4.89s/it] 17%|█▋        | 5/30 [00:22<01:33,  3.73s/it] 23%|██▎       | 7/30 [00:32<01:37,  4.22s/it] 27%|██▋       | 8/30 [00:33<01:15,  3.45s/it] 33%|███▎      | 10/30 [00:42<01:20,  4.01s/it] 37%|███▋      | 11/30 [00:43<01:03,  3.35s/it] 43%|████▎     | 13/30 [00:53<01:06,  3.92s/it] 47%|████▋     | 14/30 [00:54<00:52,  3.31s/it] 53%|█████▎    | 16/30 [01:04<00:54,  3.88s/it] 57%|█████▋    | 17/30 [01:05<00:42,  3.29s/it] 63%|██████▎   | 19/30 [01:14<00:42,  3.86s/it] 67%|██████▋   | 20/30 [01:16<00:32,  3.28s/it] 73%|███████▎  | 22/30 [01:25<00:30,  3.85s/it] 77%|███████▋  | 23/30 [01:26<00:22,  3.27s/it] 83%|████████▎ | 25/30 [01:36<00:19,  3.85s/it] 87%|████████▋ | 26/30 [01:37<00:13,  3.27s/it] 93%|█████████▎| 28/30 [01:47<00:07,  3.85s/it]100%|██████████| 30/30 [01:47<00:00,  3.57s/it]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     30        
+Failed requests:                         0         
+Maximum request concurrency:             4         
+Benchmark duration (s):                  107.21    
+Total input tokens:                      245730    
+Total generated tokens:                  7680      
+Request throughput (req/s):              0.28      
+Output token throughput (tok/s):         71.64     
+Peak output token throughput (tok/s):    105.00    
+Peak concurrent requests:                6.00      
+Total token throughput (tok/s):          2363.68   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          5230.36   
+Median TTFT (ms):                        3403.54   
+P99 TTFT (ms):                           11565.08  
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          34.28     
+Median TPOT (ms):                        33.39     
+P99 TPOT (ms):                           37.21     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           34.28     
+Median ITL (ms):                         28.90     
+P99 ITL (ms):                            30.55     
+==================================================
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x70e47a6c9da0>, trust_remote_code=False, seed=0, num_prompts=30, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=8192, random_output_len=256, random_range_ratio=0.0, random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, label=None, backend='openai', base_url='http://localhost:8000', host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=16, model='RedHatAI/Meta-Llama-3.1-70B-Instruct-FP8', input_len=None, output_len=None, tokenizer=None, tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=inf, burstiness=1.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/home/ubuntu/axcob_telemetry/round2_llama70b_20260513T061806Z', result_filename='axcob_ctx8k_c16.json', ignore_eos=False, percentile_metrics=None, metric_percentiles='99', goodput=None, request_id_prefix='bench-f39b3c69-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, extra_body=None, skip_tokenizer_init=False, insecure=False, plot_timeline=False, timeline_itl_thresholds=[25.0, 50.0], plot_dataset_stats=False)
+INFO 05-13 06:33:19 [datasets.py:700] Sampling input_len from [8191, 8191] and output_len from [256, 256]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer CachedTokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: inf
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 16
+  0%|          | 0/30 [00:00<?, ?it/s]  3%|▎         | 1/30 [00:10<05:09, 10.69s/it]  7%|▋         | 2/30 [00:11<02:22,  5.10s/it] 13%|█▎        | 4/30 [00:21<02:07,  4.89s/it] 17%|█▋        | 5/30 [00:22<01:33,  3.74s/it] 23%|██▎       | 7/30 [00:32<01:37,  4.22s/it] 27%|██▋       | 8/30 [00:33<01:16,  3.46s/it] 33%|███▎      | 10/30 [00:42<01:20,  4.01s/it] 37%|███▋      | 11/30 [00:44<01:03,  3.36s/it] 43%|████▎     | 13/30 [00:53<01:06,  3.92s/it] 47%|████▋     | 14/30 [00:54<00:53,  3.31s/it] 53%|█████▎    | 16/30 [01:04<00:54,  3.88s/it] 57%|█████▋    | 17/30 [01:05<00:42,  3.29s/it] 63%|██████▎   | 19/30 [01:14<00:42,  3.86s/it] 67%|██████▋   | 20/30 [01:16<00:32,  3.28s/it] 73%|███████▎  | 22/30 [01:25<00:30,  3.85s/it] 77%|███████▋  | 23/30 [01:26<00:22,  3.28s/it] 83%|████████▎ | 25/30 [01:36<00:19,  3.84s/it] 87%|████████▋ | 26/30 [01:37<00:13,  3.27s/it] 93%|█████████▎| 28/30 [01:47<00:07,  3.84s/it]100%|██████████| 30/30 [01:47<00:00,  2.51s/it]100%|██████████| 30/30 [01:47<00:00,  3.58s/it]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     30        
+Failed requests:                         0         
+Maximum request concurrency:             16        
+Benchmark duration (s):                  107.26    
+Total input tokens:                      245730    
+Total generated tokens:                  7680      
+Request throughput (req/s):              0.28      
+Output token throughput (tok/s):         71.60     
+Peak output token throughput (tok/s):    105.00    
+Peak concurrent requests:                18.00     
+Total token throughput (tok/s):          2362.68   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          36253.23  
+Median TTFT (ms):                        45153.52  
+P99 TTFT (ms):                           54382.62  
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          34.35     
+Median TPOT (ms):                        33.37     
+P99 TPOT (ms):                           37.42     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           34.35     
+Median ITL (ms):                         28.91     
+P99 ITL (ms):                            37.56     
+==================================================
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x74a22c75dda0>, trust_remote_code=False, seed=0, num_prompts=20, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=28672, random_output_len=256, random_range_ratio=0.0, random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, label=None, backend='openai', base_url='http://localhost:8000', host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=1, model='RedHatAI/Meta-Llama-3.1-70B-Instruct-FP8', input_len=None, output_len=None, tokenizer=None, tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=inf, burstiness=1.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/home/ubuntu/axcob_telemetry/round2_llama70b_20260513T061806Z', result_filename='axcob_ctx28k_c1.json', ignore_eos=False, percentile_metrics=None, metric_percentiles='99', goodput=None, request_id_prefix='bench-f3e008a1-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, extra_body=None, skip_tokenizer_init=False, insecure=False, plot_timeline=False, timeline_itl_thresholds=[25.0, 50.0], plot_dataset_stats=False)
+INFO 05-13 06:35:13 [datasets.py:700] Sampling input_len from [28671, 28671] and output_len from [256, 256]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer CachedTokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: inf
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 1
+  0%|          | 0/20 [00:00<?, ?it/s]  5%|▌         | 1/20 [00:12<03:58, 12.57s/it] 10%|█         | 2/20 [00:25<03:46, 12.59s/it] 15%|█▌        | 3/20 [00:37<03:34, 12.60s/it] 20%|██        | 4/20 [00:50<03:21, 12.60s/it] 25%|██▌       | 5/20 [01:02<03:08, 12.60s/it] 30%|███       | 6/20 [01:15<02:56, 12.59s/it] 35%|███▌      | 7/20 [01:28<02:43, 12.59s/it] 40%|████      | 8/20 [01:40<02:31, 12.59s/it] 45%|████▌     | 9/20 [01:53<02:18, 12.59s/it] 50%|█████     | 10/20 [02:05<02:05, 12.59s/it] 55%|█████▌    | 11/20 [02:18<01:53, 12.60s/it] 60%|██████    | 12/20 [02:31<01:40, 12.60s/it] 65%|██████▌   | 13/20 [02:43<01:28, 12.61s/it] 70%|███████   | 14/20 [02:56<01:15, 12.60s/it] 75%|███████▌  | 15/20 [03:08<01:02, 12.60s/it] 80%|████████  | 16/20 [03:21<00:50, 12.60s/it] 85%|████████▌ | 17/20 [03:34<00:37, 12.60s/it] 90%|█████████ | 18/20 [03:46<00:25, 12.60s/it] 95%|█████████▌| 19/20 [03:59<00:12, 12.60s/it]100%|██████████| 20/20 [04:11<00:00, 12.60s/it]100%|██████████| 20/20 [04:11<00:00, 12.60s/it]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     20        
+Failed requests:                         0         
+Maximum request concurrency:             1         
+Benchmark duration (s):                  251.92    
+Total input tokens:                      573420    
+Total generated tokens:                  5120      
+Request throughput (req/s):              0.08      
+Output token throughput (tok/s):         20.32     
+Peak output token throughput (tok/s):    36.00     
+Peak concurrent requests:                2.00      
+Total token throughput (tok/s):          2296.48   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          5259.28   
+Median TTFT (ms):                        5258.99   
+P99 TTFT (ms):                           5290.86   
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          28.77     
+Median TPOT (ms):                        28.77     
+P99 TPOT (ms):                           28.78     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           28.77     
+Median ITL (ms):                         28.85     
+P99 ITL (ms):                            29.26     
+==================================================
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x7573a70bdda0>, trust_remote_code=False, seed=0, num_prompts=20, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=28672, random_output_len=256, random_range_ratio=0.0, random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, label=None, backend='openai', base_url='http://localhost:8000', host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=4, model='RedHatAI/Meta-Llama-3.1-70B-Instruct-FP8', input_len=None, output_len=None, tokenizer=None, tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=inf, burstiness=1.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/home/ubuntu/axcob_telemetry/round2_llama70b_20260513T061806Z', result_filename='axcob_ctx28k_c4.json', ignore_eos=False, percentile_metrics=None, metric_percentiles='99', goodput=None, request_id_prefix='bench-62e31861-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, extra_body=None, skip_tokenizer_init=False, insecure=False, plot_timeline=False, timeline_itl_thresholds=[25.0, 50.0], plot_dataset_stats=False)
+INFO 05-13 06:39:34 [datasets.py:700] Sampling input_len from [28671, 28671] and output_len from [256, 256]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer CachedTokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: inf
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 4
+  0%|          | 0/20 [00:00<?, ?it/s]  5%|▌         | 1/20 [00:12<03:59, 12.59s/it] 10%|█         | 2/20 [00:25<03:45, 12.54s/it] 15%|█▌        | 3/20 [00:37<03:32, 12.53s/it] 20%|██        | 4/20 [00:50<03:20, 12.52s/it] 25%|██▌       | 5/20 [01:02<03:07, 12.52s/it] 30%|███       | 6/20 [01:15<02:55, 12.52s/it] 35%|███▌      | 7/20 [01:27<02:42, 12.52s/it] 40%|████      | 8/20 [01:40<02:30, 12.52s/it] 45%|████▌     | 9/20 [01:52<02:17, 12.52s/it] 50%|█████     | 10/20 [02:05<02:05, 12.51s/it] 55%|█████▌    | 11/20 [02:17<01:52, 12.51s/it] 60%|██████    | 12/20 [02:30<01:40, 12.52s/it] 65%|██████▌   | 13/20 [02:42<01:27, 12.52s/it] 70%|███████   | 14/20 [02:55<01:15, 12.52s/it] 75%|███████▌  | 15/20 [03:07<01:02, 12.52s/it] 80%|████████  | 16/20 [03:20<00:50, 12.51s/it] 85%|████████▌ | 17/20 [03:32<00:37, 12.51s/it] 90%|█████████ | 18/20 [03:45<00:25, 12.51s/it] 95%|█████████▌| 19/20 [03:57<00:12, 12.51s/it]100%|██████████| 20/20 [04:10<00:00, 12.52s/it]100%|██████████| 20/20 [04:10<00:00, 12.52s/it]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     20        
+Failed requests:                         0         
+Maximum request concurrency:             4         
+Benchmark duration (s):                  250.37    
+Total input tokens:                      573420    
+Total generated tokens:                  5120      
+Request throughput (req/s):              0.08      
+Output token throughput (tok/s):         20.45     
+Peak output token throughput (tok/s):    35.00     
+Peak concurrent requests:                5.00      
+Total token throughput (tok/s):          2310.76   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          38979.17  
+Median TTFT (ms):                        42722.78  
+P99 TTFT (ms):                           42761.88  
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          28.78     
+Median TPOT (ms):                        28.78     
+P99 TPOT (ms):                           28.79     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           28.78     
+Median ITL (ms):                         28.85     
+P99 ITL (ms):                            29.26     
+==================================================
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x76375c4d1da0>, trust_remote_code=False, seed=0, num_prompts=10, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=28672, random_output_len=256, random_range_ratio=0.0, random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, label=None, backend='openai', base_url='http://localhost:8000', host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=16, model='RedHatAI/Meta-Llama-3.1-70B-Instruct-FP8', input_len=None, output_len=None, tokenizer=None, tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=inf, burstiness=1.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/home/ubuntu/axcob_telemetry/round2_llama70b_20260513T061806Z', result_filename='axcob_ctx28k_oom_c16.json', ignore_eos=False, percentile_metrics=None, metric_percentiles='99', goodput=None, request_id_prefix='bench-320fc1c7-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, extra_body=None, skip_tokenizer_init=False, insecure=False, plot_timeline=False, timeline_itl_thresholds=[25.0, 50.0], plot_dataset_stats=False)
+INFO 05-13 06:43:53 [datasets.py:700] Sampling input_len from [28671, 28671] and output_len from [256, 256]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer CachedTokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: inf
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 16
+  0%|          | 0/10 [00:00<?, ?it/s] 10%|█         | 1/10 [00:12<01:53, 12.58s/it] 20%|██        | 2/10 [00:25<01:40, 12.53s/it] 30%|███       | 3/10 [00:37<01:27, 12.53s/it] 40%|████      | 4/10 [00:50<01:15, 12.52s/it] 50%|█████     | 5/10 [01:02<01:02, 12.53s/it] 60%|██████    | 6/10 [01:15<00:50, 12.52s/it] 70%|███████   | 7/10 [01:27<00:37, 12.51s/it] 80%|████████  | 8/10 [01:40<00:25, 12.52s/it] 90%|█████████ | 9/10 [01:52<00:12, 12.52s/it]100%|██████████| 10/10 [02:05<00:00, 12.52s/it]100%|██████████| 10/10 [02:05<00:00, 12.52s/it]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     10        
+Failed requests:                         0         
+Maximum request concurrency:             16        
+Benchmark duration (s):                  125.20    
+Total input tokens:                      286710    
+Total generated tokens:                  2560      
+Request throughput (req/s):              0.08      
+Output token throughput (tok/s):         20.45     
+Peak output token throughput (tok/s):    35.00     
+Peak concurrent requests:                10.00     
+Total token throughput (tok/s):          2310.41   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          61544.35  
+Median TTFT (ms):                        61549.20  
+P99 TTFT (ms):                           116739.57 
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          28.77     
+Median TPOT (ms):                        28.77     
+P99 TPOT (ms):                           28.78     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           28.77     
+Median ITL (ms):                         28.84     
+P99 ITL (ms):                            29.24     
+==================================================
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x77380b261da0>, trust_remote_code=False, seed=0, num_prompts=10, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=28672, random_output_len=256, random_range_ratio=0.0, random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, label=None, backend='openai', base_url='http://localhost:8000', host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=32, model='RedHatAI/Meta-Llama-3.1-70B-Instruct-FP8', input_len=None, output_len=None, tokenizer=None, tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=inf, burstiness=1.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/home/ubuntu/axcob_telemetry/round2_llama70b_20260513T061806Z', result_filename='axcob_ctx28k_oom_c32.json', ignore_eos=False, percentile_metrics=None, metric_percentiles='99', goodput=None, request_id_prefix='bench-973cf54d-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, extra_body=None, skip_tokenizer_init=False, insecure=False, plot_timeline=False, timeline_itl_thresholds=[25.0, 50.0], plot_dataset_stats=False)
+INFO 05-13 06:46:06 [datasets.py:700] Sampling input_len from [28671, 28671] and output_len from [256, 256]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer CachedTokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: inf
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 32
+  0%|          | 0/10 [00:00<?, ?it/s] 10%|█         | 1/10 [00:07<01:07,  7.48s/it] 20%|██        | 2/10 [00:19<01:23, 10.43s/it] 30%|███       | 3/10 [00:32<01:19, 11.38s/it] 40%|████      | 4/10 [00:45<01:10, 11.83s/it] 50%|█████     | 5/10 [00:57<01:00, 12.07s/it] 60%|██████    | 6/10 [01:10<00:48, 12.23s/it] 70%|███████   | 7/10 [01:22<00:36, 12.32s/it] 80%|████████  | 8/10 [01:35<00:24, 12.39s/it] 90%|█████████ | 9/10 [01:47<00:12, 12.43s/it]100%|██████████| 10/10 [02:00<00:00, 12.45s/it]100%|██████████| 10/10 [02:00<00:00, 12.01s/it]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     10        
+Failed requests:                         0         
+Maximum request concurrency:             32        
+Benchmark duration (s):                  120.11    
+Total input tokens:                      286710    
+Total generated tokens:                  2560      
+Request throughput (req/s):              0.08      
+Output token throughput (tok/s):         21.31     
+Peak output token throughput (tok/s):    35.00     
+Peak concurrent requests:                10.00     
+Total token throughput (tok/s):          2408.37   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          56441.30  
+Median TTFT (ms):                        56431.08  
+P99 TTFT (ms):                           111643.55 
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          28.77     
+Median TPOT (ms):                        28.77     
+P99 TPOT (ms):                           28.79     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           28.77     
+Median ITL (ms):                         28.84     
+P99 ITL (ms):                            29.35     
+==================================================

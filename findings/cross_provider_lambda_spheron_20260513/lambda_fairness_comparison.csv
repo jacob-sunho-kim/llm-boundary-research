@@ -1,0 +1,5 @@
+scenario,sample_size_short,sample_size_long,c_short,c_long,spheron_short_p99_ms_n20,lambda_short_p99_ms_n20,lambda_short_p99_ms_n100,spheron_long_p99_ms_n20,lambda_long_p99_ms_n20,lambda_long_p99_ms_n100,short_degradation_spheron_n20,short_degradation_lambda_n20,short_degradation_lambda_n100,confidence,note
+scenario1_short_alone,200,0,15,0,360,335,334,,,,1.00x,1.00x,1.00x,high,baseline
+scenario2_long_alone,0,20vs100,0,5,,,,1688,1393,1633,,,,high,n=100 long_alone 1633 was underestimated by n=20 (1393)
+scenario3_mix_90_10,200,20vs100,15,5,1532,371,361,1795,1824,1815,4.26x,1.107x,1.080x,high,Lambda 90/10 fairness divergence holds at n=100 — not sample size artifact
+scenario4_mix_50_50,100,40,10,10,594,905,915,,3046,pending,1.65x,2.701x,2.740x,medium,Lambda 50/50 short degradation reproduces at n=100; long mix arm pending

@@ -1,0 +1,12 @@
+cell,input_tokens,concurrency,spheron_p99_ttft_ms,lambda_p99_ttft_ms,p99_ratio,p99_band,spheron_throughput_tok_s,lambda_throughput_tok_s,throughput_ratio,throughput_band,structure_reproduced,notes
+ctx1k_c1,1024,1,161,375,2.328,different,37.1,36.4,0.981,near_exact,partial,short-context single-stream outlier; does not persist at longer-context c1
+ctx1k_c4,1024,4,622,611,0.982,near_exact,131.5,129.4,0.984,near_exact,yes,concurrency reproduces
+ctx1k_c16,1024,16,5457,4946,0.906,near_exact,321.4,323.0,1.005,near_exact,yes,concurrency reproduces
+ctx1k_c64,1024,64,15625,15420,0.987,near_exact,541.9,541.7,1.000,near_exact,yes,c64 throughput envelope identical
+ctx8k_c1,8192,1,1169,1159,0.991,near_exact,31.8,31.4,0.987,near_exact,yes,mid-context single-stream matched
+ctx8k_c4,8192,4,4607,11565,2.510,different,83.0,71.6,0.863,similar,structure_yes_severity_no,Lambda boundary enters earlier; throughput plateau structure reproduced; 14% lower envelope on Lambda
+ctx8k_c16,8192,16,40113,54382,1.356,similar,83.2,71.6,0.860,similar,structure_yes_severity_no,both providers in explosion region; plateau structure reproduced
+ctx28k_c1,28672,1,5361,5290,0.987,near_exact,20.4,20.3,0.995,near_exact,yes,long-context single-stream matched
+ctx28k_c4,28672,4,42752,42761,1.0002,near_exact,20.5,20.4,0.995,near_exact,yes,striking match within 0.1%
+ctx28k_oom_c16,28672,16,116573,116739,1.001,near_exact,20.5,20.4,0.995,near_exact,yes,OOM-probe band reproduced at long context
+ctx28k_oom_c32,28672,32,116485,111643,0.958,near_exact,20.5,21.3,1.039,near_exact,yes,c32 OOM-probe Lambda slightly faster (within 5%)
