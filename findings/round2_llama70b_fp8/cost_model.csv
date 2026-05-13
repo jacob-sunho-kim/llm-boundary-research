@@ -1,0 +1,12 @@
+label,input_len,output_len,concurrency,out_tok_per_s,total_tok_per_s,p99_ttft_ms,hardware,hourly_usd,cost_per_1m_output_tokens_usd,cost_per_1m_total_tokens_usd
+ctx1k_c1,1023,256,1,37.1,185.3,162.0,spheron_h100_sxm5_dedicated,3.7,27.717,5.548
+ctx1k_c4,1023,256,4,131.5,656.9,623.0,spheron_h100_sxm5_dedicated,3.7,7.816,1.565
+ctx1k_c16,1023,256,16,321.4,1605.5,5458.0,spheron_h100_sxm5_dedicated,3.7,3.198,0.64
+ctx1k_c64,1023,256,64,541.9,2707.5,15625.0,spheron_h100_sxm5_dedicated,3.7,1.897,0.38
+ctx8k_c1,8191,256,1,31.8,1049.3,1170.0,spheron_h100_sxm5_dedicated,3.7,32.319,0.979
+ctx8k_c4,8191,256,4,83.0,2740.3,4607.0,spheron_h100_sxm5_dedicated,3.7,12.376,0.375
+ctx8k_c16,8191,256,16,83.2,2745.4,40113.0,spheron_h100_sxm5_dedicated,3.7,12.353,0.374
+ctx28k_c1,28671,256,1,20.4,2304.5,5362.0,spheron_h100_sxm5_dedicated,3.7,50.394,0.446
+ctx28k_c4,28671,256,4,20.5,2316.8,42752.0,spheron_h100_sxm5_dedicated,3.7,50.127,0.444
+ctx28k_oom_c16,28671,256,16,20.5,2315.7,116573.0,spheron_h100_sxm5_dedicated,3.7,50.151,0.444
+ctx28k_oom_c32,28671,256,32,20.5,2317.3,116485.0,spheron_h100_sxm5_dedicated,3.7,50.116,0.444

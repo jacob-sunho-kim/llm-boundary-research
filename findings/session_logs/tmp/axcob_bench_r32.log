@@ -1,0 +1,41 @@
+
+=== Scenario 1: SHORT users ALONE (baseline) ===
+  short ctx=128 c=15 n=200
+  done.
+
+=== Scenario 2: LONG users ALONE (baseline) ===
+  long ctx=2048 c=5 n=20
+  done.
+
+=== Scenario 3: MIX (90% short + 10% long simultaneously) ===
+  short ctx=128 c=15 n=200  +  long ctx=2048 c=5 n=20
+  done.
+
+=== Scenario 4: MIX heavy (50% short + 50% long simultaneously) ===
+  short ctx=128 c=10 n=100  +  long ctx=2048 c=10 n=40
+  done.
+
+## Round 3.2 done. Results in: /home/ubuntu/axcob_telemetry/round3_2_mix_20260512T140857Z
+total 80
+drwxrwxr-x 2 ubuntu ubuntu 4096 May 12 14:11 .
+drwxrwxr-x 8 ubuntu ubuntu 4096 May 12 14:08 ..
+-rw-rw-r-- 1 ubuntu ubuntu 1066 May 12 14:09 axcob_scenario1_short_alone.json
+-rw-rw-r-- 1 ubuntu ubuntu 1063 May 12 14:10 axcob_scenario2_long_alone.json
+-rw-rw-r-- 1 ubuntu ubuntu 1061 May 12 14:11 axcob_scenario3_mix_long.json
+-rw-rw-r-- 1 ubuntu ubuntu 1064 May 12 14:11 axcob_scenario3_mix_short.json
+-rw-rw-r-- 1 ubuntu ubuntu 1062 May 12 14:11 axcob_scenario4_mix_heavy_long.json
+-rw-rw-r-- 1 ubuntu ubuntu 1056 May 12 14:11 axcob_scenario4_mix_heavy_short.json
+-rw-rw-r-- 1 ubuntu ubuntu 5571 May 12 14:09 scenario1_short_alone.log
+-rw-rw-r-- 1 ubuntu ubuntu 4958 May 12 14:10 scenario2_long_alone.log
+-rw-rw-r-- 1 ubuntu ubuntu 4956 May 12 14:11 scenario3_mix_long.log
+-rw-rw-r-- 1 ubuntu ubuntu 5569 May 12 14:11 scenario3_mix_short.log
+-rw-rw-r-- 1 ubuntu ubuntu 5141 May 12 14:11 scenario4_mix_heavy_long.log
+-rw-rw-r-- 1 ubuntu ubuntu 5381 May 12 14:11 scenario4_mix_heavy_short.log
+
+=== Fairness analysis ===
+  scenario1_short_alone          P99 TTFT=     360ms  Mean TTFT=     328ms  out_tok/s= 438.8
+  scenario2_long_alone           P99 TTFT=    1688ms  Mean TTFT=    1214ms  out_tok/s= 147.6
+  scenario3_mix_long             P99 TTFT=    1795ms  Mean TTFT=    1268ms  out_tok/s= 126.1
+  scenario3_mix_short            P99 TTFT=    1532ms  Mean TTFT=     423ms  out_tok/s= 341.0
+  scenario4_mix_heavy_long       P99 TTFT=    3202ms  Mean TTFT=    2063ms  out_tok/s= 226.9
+  scenario4_mix_heavy_short      P99 TTFT=     594ms  Mean TTFT=     276ms  out_tok/s= 205.5

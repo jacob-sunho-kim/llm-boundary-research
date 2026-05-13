@@ -1,0 +1,89 @@
+{
+  "policy_id": "axcob_qwen_qwen2.5-32b-instruct_h100_sxm5_20260512_v2",
+  "policy_name": "AXCOB Boundary Policy v2 -- Qwen/Qwen2.5-32B-Instruct on 1x H100 SXM5",
+  "policy_version": "v2_with_safety_margin_and_confidence",
+  "generated_at": "2026-05-12T14:01:05.842022Z",
+  "source_corpus": "measured_runs/h100_round1_qwen32b_20260512",
+  "source_label": "measured_by_axcob",
+  "tagline": "AXCOB measures where production LLM serving stops being safe, and tells operators what to do next.",
+  "model": "Qwen/Qwen2.5-32B-Instruct",
+  "engine": "vllm",
+  "engine_version": "0.19.1",
+  "hardware": "1x_h100_sxm5_80gb",
+  "provider": "Spheron_dedicated",
+  "workload_type": "synthetic_random",
+  "measurement_date": "2026-05-12",
+  "safety_margin": {
+    "input_token_margin_pct": 15,
+    "reason": "production prompts vary; reserve margin for system prompt, tool calls, tokenizer drift"
+  },
+  "valid_for": {
+    "interactive_sla_p99_ttft_ms_lte": 2000,
+    "degraded_sla_p99_ttft_ms_lte": 8000,
+    "vllm_version": "0.19.1 or binary-equivalent",
+    "single_gpu_only": true
+  },
+  "not_valid_for": [
+    "different model architecture",
+    "different quantization",
+    "different GPU (H200, B200, A100, multi-GPU)",
+    "multi-GPU tensor parallel deployment",
+    "customer production traffic without re-measurement",
+    "vLLM major version upgrade"
+  ],
+  "rules_evaluation_order": "first-match by input_tokens_lte ascending",
+  "rules": [
+    {
+      "if": {
+        "model": "Qwen/Qwen2.5-32B-Instruct",
+        "input_tokens_lte": 108
+      },
+      "then": {
+        "max_concurrency_interactive": 64,
+        "route": "interactive"
+      },
+      "evidence": {
+        "measured_input_len": 128,
+        "measured_output_len": 64,
+        "safety_margin_applied_pct": 15
+      },
+      "confidence": "high"
+    },
+    {
+      "if": {
+        "model": "Qwen/Qwen2.5-32B-Instruct",
+        "input_tokens_lte": 1740
+      },
+      "then": {
+        "max_concurrency_interactive": 4,
+        "route": "interactive"
+      },
+      "evidence": {
+        "measured_input_len": 2048,
+        "measured_output_len": 256,
+        "safety_margin_applied_pct": 15
+      },
+      "confidence": "medium"
+    }
+  ],
+  "default": {
+    "route": "reject_or_manual_review",
+    "interactive": false,
+    "reason": "outside_measured_boundary -- input length exceeds largest measured workload",
+    "recommended_action": "extend measurement to larger input lengths OR async batch with explicit timeout"
+  },
+  "caveats": [
+    "Synthetic benchmark (vLLM bench serve random) -- customer workload re-measurement required",
+    "Concurrency caps apply per vLLM instance; horizontal scaling is separate",
+    "Async fallback assumes a separate queue / worker pool exists",
+    "Safety margin 15% applied to input_tokens thresholds",
+    "Round 3.1 config sweep showed vLLM serving knobs do NOT move this boundary -- queue split / multi-GPU / model routing is required"
+  ],
+  "implementation_hints": {
+    "vllm_engine_args": "--max-num-seqs <cap_for_smallest_workload_pool>",
+    "gateway_layer": "Classify incoming request input_tokens, select pool, enforce per-pool cap",
+    "monitoring": "Alert when measured P99 TTFT crosses 2000ms or 8000ms thresholds",
+    "queue_strategy": "Long-context requests should not share queue with short-context at high concurrency",
+    "dry_run_mode": "Apply policy in shadow mode for 1 week before enforcement"
+  }
+}

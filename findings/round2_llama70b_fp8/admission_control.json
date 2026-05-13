@@ -1,0 +1,60 @@
+{
+  "tagline": "AXCOB measures where production LLM serving stops being safe, and tells operators what to do next.",
+  "corpus": "h100_round2_llama70b_20260512",
+  "policies_per_workload": [
+    {
+      "workload": "input=1023 output=256",
+      "input_len": 1023,
+      "output_len": 256,
+      "concurrency_cap_for_interactive": 4,
+      "first_unsafe_concurrency": 64,
+      "policy_actions": [
+        "SET_CONCURRENCY_CAP_INTERACTIVE: 4 (per workload input=1023 output=256)",
+        "ROUTE_OVERFLOW_TO_ASYNC: requests above cap should be queued or rejected"
+      ]
+    },
+    {
+      "workload": "input=8191 output=256",
+      "input_len": 8191,
+      "output_len": 256,
+      "concurrency_cap_for_interactive": 1,
+      "first_unsafe_concurrency": 16,
+      "policy_actions": [
+        "SET_CONCURRENCY_CAP_INTERACTIVE: 1 (per workload input=8191 output=256)",
+        "ROUTE_OVERFLOW_TO_ASYNC: requests above cap should be queued or rejected"
+      ]
+    },
+    {
+      "workload": "input=28671 output=256",
+      "input_len": 28671,
+      "output_len": 256,
+      "concurrency_cap_for_interactive": 1,
+      "first_unsafe_concurrency": 4,
+      "policy_actions": [
+        "SET_CONCURRENCY_CAP_INTERACTIVE: 1 (per workload input=28671 output=256)",
+        "WARN: unsafe boundary at concurrency 4 (within 4x of cap)",
+        "ROUTE_OVERFLOW_TO_ASYNC: requests above cap should be queued or rejected"
+      ]
+    }
+  ],
+  "boundary_prescriptions": [
+    {
+      "from_conc": 4,
+      "to_conc": 16,
+      "workload": "input=8191 output=256",
+      "rule": "REJECT or DEFER input=8191 output=256 requests beyond concurrency=4 \u2014 no throughput gain, P99 TTFT explodes 8.7x"
+    },
+    {
+      "from_conc": 1,
+      "to_conc": 4,
+      "workload": "input=28671 output=256",
+      "rule": "REJECT or DEFER input=28671 output=256 requests beyond concurrency=1 \u2014 no throughput gain, P99 TTFT explodes 8.0x"
+    },
+    {
+      "from_conc": 4,
+      "to_conc": 16,
+      "workload": "input=28671 output=256",
+      "rule": "REJECT or DEFER input=28671 output=256 requests beyond concurrency=4 \u2014 no throughput gain, P99 TTFT explodes 2.7x"
+    }
+  ]
+}

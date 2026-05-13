@@ -1,0 +1,68 @@
+
+### Restart vLLM: baseline ###
+  vLLM ready after 55s for config: baseline
+  bench: in=8192 out=256 conc=4 n=20
+  bench: in=8192 out=256 conc=16 n=20
+  bench: in=8192 out=256 conc=32 n=20
+
+### Restart vLLM: seqs16 ###
+  vLLM ready after 70s for config: seqs16
+  bench: in=8192 out=256 conc=4 n=20
+  bench: in=8192 out=256 conc=16 n=20
+  bench: in=8192 out=256 conc=32 n=20
+
+### Restart vLLM: seqs256 ###
+  vLLM ready after 60s for config: seqs256
+  bench: in=8192 out=256 conc=4 n=20
+  bench: in=8192 out=256 conc=16 n=20
+  bench: in=8192 out=256 conc=32 n=20
+
+### Restart vLLM: tokens2048 ###
+  vLLM ready after 75s for config: tokens2048
+  bench: in=8192 out=256 conc=4 n=20
+  bench: in=8192 out=256 conc=16 n=20
+  bench: in=8192 out=256 conc=32 n=20
+
+### Restart vLLM: tokens16384 ###
+  vLLM FAILED after 70s for config: tokens16384
+(EngineCore pid=16975) ValueError: To serve at least one request with the models's max seq len (32768), (5.0 GiB KV cache is needed, which is larger than the available KV cache memory (3.61 GiB). Based on the available memory, the estimated maximum model length is 23632. Try increasing `gpu_memory_utilization` or decreasing `max_model_len` when initializing the engine. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.
+(APIServer pid=16920)     raise RuntimeError(
+(APIServer pid=16920) RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+  Skipping bench for tokens16384 (startup failed)
+
+### Restart vLLM: no_chunked_prefill ###
+  vLLM FAILED after 5s for config: no_chunked_prefill
+  Skipping bench for no_chunked_prefill (startup failed)
+
+## Round 3 done. Results in: /home/ubuntu/axcob_telemetry/round3_llama70b_configsweep_20260512T133600Z
+total 156
+drwxrwxr-x 2 ubuntu ubuntu 4096 May 12 13:55 .
+drwxrwxr-x 5 ubuntu ubuntu 4096 May 12 13:36 ..
+-rw-rw-r-- 1 ubuntu ubuntu 1061 May 12 13:39 axcob_baseline_in8192_c16.json
+-rw-rw-r-- 1 ubuntu ubuntu 1060 May 12 13:40 axcob_baseline_in8192_c32.json
+-rw-rw-r-- 1 ubuntu ubuntu 1061 May 12 13:38 axcob_baseline_in8192_c4.json
+-rw-rw-r-- 1 ubuntu ubuntu 1061 May 12 13:43 axcob_seqs16_in8192_c16.json
+-rw-rw-r-- 1 ubuntu ubuntu 1061 May 12 13:45 axcob_seqs16_in8192_c32.json
+-rw-rw-r-- 1 ubuntu ubuntu 1056 May 12 13:42 axcob_seqs16_in8192_c4.json
+-rw-rw-r-- 1 ubuntu ubuntu 1065 May 12 13:48 axcob_seqs256_in8192_c16.json
+-rw-rw-r-- 1 ubuntu ubuntu 1060 May 12 13:49 axcob_seqs256_in8192_c32.json
+-rw-rw-r-- 1 ubuntu ubuntu 1055 May 12 13:47 axcob_seqs256_in8192_c4.json
+-rw-rw-r-- 1 ubuntu ubuntu 1064 May 12 13:53 axcob_tokens2048_in8192_c16.json
+-rw-rw-r-- 1 ubuntu ubuntu 1060 May 12 13:54 axcob_tokens2048_in8192_c32.json
+-rw-rw-r-- 1 ubuntu ubuntu 1059 May 12 13:52 axcob_tokens2048_in8192_c4.json
+-rw-rw-r-- 1 ubuntu ubuntu 5555 May 12 13:39 baseline_c16_bench.log
+-rw-rw-r-- 1 ubuntu ubuntu 5555 May 12 13:40 baseline_c32_bench.log
+-rw-rw-r-- 1 ubuntu ubuntu 5366 May 12 13:38 baseline_c4_bench.log
+-rw-rw-r-- 1 ubuntu ubuntu   55 May 12 13:55 oom_events.log
+-rw-rw-r-- 1 ubuntu ubuntu 5553 May 12 13:43 seqs16_c16_bench.log
+-rw-rw-r-- 1 ubuntu ubuntu 5553 May 12 13:45 seqs16_c32_bench.log
+-rw-rw-r-- 1 ubuntu ubuntu 5550 May 12 13:42 seqs16_c4_bench.log
+-rw-rw-r-- 1 ubuntu ubuntu 5554 May 12 13:48 seqs256_c16_bench.log
+-rw-rw-r-- 1 ubuntu ubuntu 5554 May 12 13:49 seqs256_c32_bench.log
+-rw-rw-r-- 1 ubuntu ubuntu 5425 May 12 13:47 seqs256_c4_bench.log
+-rw-rw-r-- 1 ubuntu ubuntu 5921 May 12 13:53 tokens2048_c16_bench.log
+-rw-rw-r-- 1 ubuntu ubuntu 5921 May 12 13:54 tokens2048_c32_bench.log
+-rw-rw-r-- 1 ubuntu ubuntu 5918 May 12 13:52 tokens2048_c4_bench.log
+--- OOM events ---
+OOM_STARTUP tokens16384
+OOM_STARTUP no_chunked_prefill
