@@ -1,27 +1,36 @@
-# AXCOB H100 Measurement Bundle — Security Check
+# Measurement Bundle — Security Check
 
 Date: 2026-05-12
 
 ## Confirmed clean
 
-- ✅ HF token (`axcob-spheron-2026-05-12`): to be revoked after Spheron terminate
-- ✅ Spheron instance `6a031bfb234e8cc6e78430f0` (89.169.120.109): to be terminated
-- ✅ Spheron SSH key (`axcob-mac-2026-05-12`): can be left registered (public key only)
-- ✅ All `.json` files: contain only model_id, request stats, timing — no PII, no tokens
-- ✅ `run.log` / `bench.log` files: contain vLLM serve logs — model paths, request progress, no tokens
-- ✅ `gpu_telemetry_*.csv`: nvidia-smi output, no secrets
-- ✅ `pip_freeze.txt` / `nvidia_smi_full.txt` / `uname.txt`: environment metadata, no secrets
-- ✅ No `.env`, no `~/.huggingface/token` content in any artifact in this bundle
-- ✅ No customer data — all benchmarks used synthetic random prompts (vLLM bench serve)
+- HF token used during measurement: revoked at session close (no token content in any artifact in this repository)
+- Spheron H100 SXM5 instance: terminated at session close (instance ID and public IP redacted from this record post-termination)
+- Spheron SSH key: public-key-only entry, no private material in this repository
+- All `.json` measurement files: contain only model_id, request stats, timing — no PII, no tokens
+- `run.log` / `bench.log` files: vLLM serve logs containing model paths, request progress, scheduler info — no tokens
+- `gpu_telemetry_*.csv`: nvidia-smi output, no secrets
+- `pip_freeze.txt` / `nvidia_smi_full.txt` / `uname.txt`: environment metadata, no secrets
+- No `.env`, no `~/.huggingface/token` content in any artifact in this repository
+- No customer data — all benchmarks used synthetic random prompts (`vllm bench serve --dataset-name random`)
 
 ## Token leak history (transparent record)
 
-- An HF token was inadvertently pasted in chat during initial setup. That token was revoked the same day. The replacement token `axcob-spheron-2026-05-12` is the only valid token used for actual measurements. Both will be revoked at session close.
+During initial setup, an HF token was inadvertently exposed in a chat session. That token was revoked the same day. A replacement token (read-only, scoped to this measurement, name redacted) was used for the actual measurements and has also been revoked at session close. Both tokens are no longer valid.
 
-## Post-session checklist
+## Post-session checklist (completed)
 
-After bundle creation:
-1. Terminate Spheron instance (Spheron Console → Instance → Terminate)
-2. Revoke HF token at https://huggingface.co/settings/tokens
-3. Verify Spheron billing stopped (Dashboard → Usage)
-4. Delete local SSH key only if not needed (it is registered to Spheron + AXCOB project files only)
+1. Spheron instance terminated (Console verified `Terminated` state)
+2. HF tokens revoked at https://huggingface.co/settings/tokens
+3. Spheron billing confirmed stopped (final usage: ~1.93 hours, ~$7.13)
+4. Local SSH key retained for future measurement rounds; public key remains registered with Spheron account only
+
+## Non-secrets in this repository (transparency)
+
+The following are NOT secrets but appear in the artifacts for reproducibility and are worth flagging for readers:
+
+- vLLM logs reference an internal `tcp://10.0.0.X:NNNN` distributed-init address (RFC 1918 private VLAN inside the now-terminated Spheron instance — not reachable externally).
+- `findings/environment/uname.txt` contains the auto-generated Spheron compute-instance hostname pattern — this hostname is gone post-termination.
+- `/home/ubuntu/` paths in bench logs are the standard Ubuntu user on a Spheron compute instance — not personal paths.
+
+These do not enable any access to the measurement environment, which no longer exists.
