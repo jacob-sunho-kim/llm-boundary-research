@@ -17,13 +17,14 @@ Under fresh-server conditions on both providers, the critical ctx 8K c=4→c=16 
 
 The ctx 28K long-context series (c=1/c=4/c=16/c=32) also matched within 0.95-1.00× P99 across providers.
 
-## Three findings, separated
+## Four findings, separated
 
-This folder contains three notes, separated because the confidence and the right framing differ.
+This folder contains four notes, separated because the confidence and the right framing differ.
 
 | Doc | Finding | Confidence |
 |---|---|---|
 | [`reproduction_note.md`](./reproduction_note.md) | Cross-provider structural boundary reproduction (primary) | high |
+| [`config_immobility_note.md`](./config_immobility_note.md) | Within-tested-knobs config immobility (Spheron 9/9 + Lambda 18/18 cells did not move the ctx 8K boundary) | high |
 | [`server_state_drift_note.md`](./server_state_drift_note.md) | Warm-vs-fresh vLLM server state drift (observation, mechanism not attributed) | medium-high |
 | [`fairness_replay_note.md`](./fairness_replay_note.md) | Mixed-workload fairness behavior is scheduler/runtime-sensitive | medium |
 

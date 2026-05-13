@@ -1,0 +1,79 @@
+
+### Restart vLLM: baseline ###
+  vLLM ready after 0s for config: baseline
+  bench: in=8192 out=256 conc=4 n=20
+  bench: in=8192 out=256 conc=16 n=20
+  bench: in=8192 out=256 conc=32 n=20
+
+### Restart vLLM: seqs16 ###
+  vLLM ready after 0s for config: seqs16
+  bench: in=8192 out=256 conc=4 n=20
+  bench: in=8192 out=256 conc=16 n=20
+  bench: in=8192 out=256 conc=32 n=20
+
+### Restart vLLM: seqs256 ###
+  vLLM ready after 0s for config: seqs256
+  bench: in=8192 out=256 conc=4 n=20
+  bench: in=8192 out=256 conc=16 n=20
+  bench: in=8192 out=256 conc=32 n=20
+
+### Restart vLLM: tokens2048 ###
+  vLLM ready after 1s for config: tokens2048
+  bench: in=8192 out=256 conc=4 n=20
+  bench: in=8192 out=256 conc=16 n=20
+  bench: in=8192 out=256 conc=32 n=20
+
+### Restart vLLM: tokens16384 ###
+  vLLM ready after 0s for config: tokens16384
+  bench: in=8192 out=256 conc=4 n=20
+  bench: in=8192 out=256 conc=16 n=20
+  bench: in=8192 out=256 conc=32 n=20
+
+### Restart vLLM: no_chunked_prefill ###
+  vLLM ready after 0s for config: no_chunked_prefill
+  bench: in=8192 out=256 conc=4 n=20
+  bench: in=8192 out=256 conc=16 n=20
+  bench: in=8192 out=256 conc=32 n=20
+
+## Round 3 done. Results in: /home/ubuntu/axcob_telemetry/round3_llama70b_configsweep_20260513T071729Z
+total 224
+drwxrwxr-x 2 ubuntu ubuntu 4096 May 13 07:37 .
+drwxrwxr-x 7 ubuntu ubuntu 4096 May 13 07:17 ..
+-rw-rw-r-- 1 ubuntu ubuntu 1059 May 13 07:19 axcob_baseline_in8192_c16.json
+-rw-rw-r-- 1 ubuntu ubuntu 1061 May 13 07:20 axcob_baseline_in8192_c32.json
+-rw-rw-r-- 1 ubuntu ubuntu 1054 May 13 07:18 axcob_baseline_in8192_c4.json
+-rw-rw-r-- 1 ubuntu ubuntu 1064 May 13 07:36 axcob_no_chunked_prefill_in8192_c16.json
+-rw-rw-r-- 1 ubuntu ubuntu 1061 May 13 07:37 axcob_no_chunked_prefill_in8192_c32.json
+-rw-rw-r-- 1 ubuntu ubuntu 1058 May 13 07:35 axcob_no_chunked_prefill_in8192_c4.json
+-rw-rw-r-- 1 ubuntu ubuntu 1062 May 13 07:23 axcob_seqs16_in8192_c16.json
+-rw-rw-r-- 1 ubuntu ubuntu 1057 May 13 07:24 axcob_seqs16_in8192_c32.json
+-rw-rw-r-- 1 ubuntu ubuntu 1059 May 13 07:22 axcob_seqs16_in8192_c4.json
+-rw-rw-r-- 1 ubuntu ubuntu 1052 May 13 07:26 axcob_seqs256_in8192_c16.json
+-rw-rw-r-- 1 ubuntu ubuntu 1058 May 13 07:27 axcob_seqs256_in8192_c32.json
+-rw-rw-r-- 1 ubuntu ubuntu 1059 May 13 07:25 axcob_seqs256_in8192_c4.json
+-rw-rw-r-- 1 ubuntu ubuntu 1058 May 13 07:33 axcob_tokens16384_in8192_c16.json
+-rw-rw-r-- 1 ubuntu ubuntu 1059 May 13 07:34 axcob_tokens16384_in8192_c32.json
+-rw-rw-r-- 1 ubuntu ubuntu 1060 May 13 07:32 axcob_tokens16384_in8192_c4.json
+-rw-rw-r-- 1 ubuntu ubuntu 1063 May 13 07:30 axcob_tokens2048_in8192_c16.json
+-rw-rw-r-- 1 ubuntu ubuntu 1060 May 13 07:31 axcob_tokens2048_in8192_c32.json
+-rw-rw-r-- 1 ubuntu ubuntu 1062 May 13 07:28 axcob_tokens2048_in8192_c4.json
+-rw-rw-r-- 1 ubuntu ubuntu 5555 May 13 07:19 baseline_c16_bench.log
+-rw-rw-r-- 1 ubuntu ubuntu 5555 May 13 07:20 baseline_c32_bench.log
+-rw-rw-r-- 1 ubuntu ubuntu 5552 May 13 07:18 baseline_c4_bench.log
+-rw-rw-r-- 1 ubuntu ubuntu 5565 May 13 07:36 no_chunked_prefill_c16_bench.log
+-rw-rw-r-- 1 ubuntu ubuntu 5565 May 13 07:37 no_chunked_prefill_c32_bench.log
+-rw-rw-r-- 1 ubuntu ubuntu 5376 May 13 07:35 no_chunked_prefill_c4_bench.log
+-rw-rw-r-- 1 ubuntu ubuntu 5553 May 13 07:23 seqs16_c16_bench.log
+-rw-rw-r-- 1 ubuntu ubuntu 5553 May 13 07:24 seqs16_c32_bench.log
+-rw-rw-r-- 1 ubuntu ubuntu 5550 May 13 07:22 seqs16_c4_bench.log
+-rw-rw-r-- 1 ubuntu ubuntu 5554 May 13 07:26 seqs256_c16_bench.log
+-rw-rw-r-- 1 ubuntu ubuntu 5554 May 13 07:27 seqs256_c32_bench.log
+-rw-rw-r-- 1 ubuntu ubuntu 5551 May 13 07:25 seqs256_c4_bench.log
+-rw-rw-r-- 1 ubuntu ubuntu 5558 May 13 07:33 tokens16384_c16_bench.log
+-rw-rw-r-- 1 ubuntu ubuntu 5558 May 13 07:34 tokens16384_c32_bench.log
+-rw-rw-r-- 1 ubuntu ubuntu 5369 May 13 07:32 tokens16384_c4_bench.log
+-rw-rw-r-- 1 ubuntu ubuntu 5557 May 13 07:30 tokens2048_c16_bench.log
+-rw-rw-r-- 1 ubuntu ubuntu 5557 May 13 07:31 tokens2048_c32_bench.log
+-rw-rw-r-- 1 ubuntu ubuntu 5554 May 13 07:28 tokens2048_c4_bench.log
+--- OOM events ---
+(none)

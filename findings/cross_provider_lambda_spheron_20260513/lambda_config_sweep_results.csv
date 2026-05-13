@@ -1,0 +1,7 @@
+config,vllm_args,c4_p99_ttft_ms,c16_p99_ttft_ms,c32_p99_ttft_ms,c4_throughput_tok_s,c16_throughput_tok_s,c32_throughput_tok_s,startup_status,boundary_moved
+baseline,default,4532,40000,51809,86.4,86.5,86.5,success,no
+seqs16,max_num_seqs=16,4565,40000,51792,86.3,86.5,86.5,success,no
+seqs256,max_num_seqs=256,4573,40018,51832,86.3,86.5,86.5,success,no
+tokens2048,max_num_batched_tokens=2048,4527,39989,51812,86.3,86.5,86.5,success,no
+tokens16384,max_num_batched_tokens=16384,4575,39989,51823,86.3,86.5,86.5,success,no
+no_chunked_prefill,chunked_prefill=off,4554,40010,51808,86.4,86.5,86.5,success,no
